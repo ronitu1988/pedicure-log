@@ -1,11 +1,11 @@
 # Pedicure Cleaning Log
 
 Digital version of the "After Client / End of Day / Weekly Pedicure Equipment Cleaning and Disinfecting Log".
-Node + Express + SQLite, plain HTML/JS frontend, PDF sheets via PDFKit.
+Node + Express + Postgres (Neon), plain HTML/JS frontend, PDF sheets via PDFKit.
 
 ## Run
     npm install
-    cp .env.example .env     # set JWT_SECRET, BASE_URL, SUPERADMIN_EMAIL/PASSWORD
+    cp .env.example .env     # set DATABASE_URL, JWT_SECRET, BASE_URL, SUPERADMIN_EMAIL/PASSWORD
     npm start                # http://localhost:3000
 
 BASE_URL must be an address techs' phones can open (https in production), because QR codes encode it.
@@ -22,4 +22,4 @@ SuperAdmin: all businesses, can create owners/admins/users. Owner: own businesse
 
 ## Notes
 - Times are real scan times in the business's time zone. Entries are never auto-generated or back-filled.
-- Before production: use HTTPS, set a strong JWT_SECRET, back up data.db, and add login rate limiting.
+- Before production: use HTTPS, set a strong JWT_SECRET, back up the database (Neon dashboard or pg_dump), and add login rate limiting.
